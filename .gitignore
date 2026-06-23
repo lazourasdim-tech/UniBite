@@ -1,0 +1,34 @@
+# Uploaded images (runtime data, never commit)
+uploads/*
+!uploads/.gitkeep
+
+# Local configuration overrides (αν κάποιος έχει διαφορετικά DB credentials)
+includes/db.local.php
+.env
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# PHP
+*.log
+error_log
+
+# Backup files
+*.bak
+*~
+
+# Dependency directories (αν κάποιος βάλει composer αργότερα)
+vendor/
+node_modules/
+
+# Local diagnostic scripts (never commit)
+test_db.php
+test_*.php

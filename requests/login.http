@@ -1,0 +1,78 @@
+### 1. Successful login with username
+### Expected: 200 OK, returns user object
+POST http://localhost/unibite/api/auth/login.php
+Content-Type: application/json
+
+{
+  "identifier": "testuser1",
+  "password": "testpassword"
+}
+
+### 2. Successful login with email
+### Expected: 200 OK, returns same user object as #1
+POST http://localhost/unibite/api/auth/login.php
+Content-Type: application/json
+
+{
+  "identifier": "test1@upatras.gr",
+  "password": "testpassword"
+}
+
+### 3. Wrong password (correct username)
+### Expected: 401 with generic "Invalid username/email or password"
+POST http://localhost/unibite/api/auth/login.php
+Content-Type: application/json
+
+{
+  "identifier": "testuser1",
+  "password": "wrongpassword"
+}
+
+### 4. Non-existent user
+### Expected: 401 with the SAME error message as #3 (no enumeration)
+POST http://localhost/unibite/api/auth/login.php
+Content-Type: application/json
+
+{
+  "identifier": "nobody_here",
+  "password": "anything"
+}
+
+### 5. Missing identifier
+### Expected: 400 with fields.identifier error
+POST http://localhost/unibite/api/auth/login.php
+Content-Type: application/json
+
+{
+  "password": "testpassword"
+}
+
+### 6. Missing password
+### Expected: 400 with fields.password error
+POST http://localhost/unibite/api/auth/login.php
+Content-Type: application/json
+
+{
+  "identifier": "testuser1"
+}
+
+### 7. Empty body
+### Expected: 400 with both fields in errors
+POST http://localhost/unibite/api/auth/login.php
+Content-Type: application/json
+
+{}
+
+### 8. GET method
+### Expected: 405 Method not allowed
+GET http://localhost/unibite/api/auth/login.php
+
+### 9. Login with Greek-named user (testuser2)
+### Expected: 200 OK, returns user with Greek full_name
+POST http://localhost/unibite/api/auth/login.php
+Content-Type: application/json
+
+{
+  "identifier": "testuser2",
+  "password": "anotherpass"
+}

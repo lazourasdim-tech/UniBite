@@ -1,0 +1,26 @@
+### NOTE: Run these tests in sequence. The cookies from login persist in
+### IntelliJ between requests (see the "Cookies are preserved" note at the
+### bottom of each response).
+
+### 1. Login first so we have a session to destroy
+### Expected: 200 OK
+POST http://localhost/unibite/api/auth/login.php
+Content-Type: application/json
+
+{
+  "identifier": "testuser1",
+  "password": "testpassword"
+}
+
+### 2. Successful logout (we are logged in from step 1)
+### Expected: 200 OK, { success: true }
+POST http://localhost/unibite/api/auth/logout.php
+
+### 3. Logout again — should still succeed (idempotent)
+### Expected: 200 OK, { success: true }
+### This is the key behaviour: calling logout when not logged in is OK.
+POST http://localhost/unibite/api/auth/logout.php
+
+### 4. GET method — should fail
+### Expected: 405 Method not allowed
+GET http://localhost/unibite/api/auth/logout.php

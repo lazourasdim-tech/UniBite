@@ -1,0 +1,73 @@
+### 1. Successful registration
+### Expected: 200 OK, returns user object with id and 5 points
+POST http://localhost/unibite/api/auth/register.php
+Content-Type: application/json
+
+{
+  "username": "testuser1",
+  "email": "test1@upatras.gr",
+  "password": "testpassword",
+  "full_name": "Δοκιμαστικός Χρήστης"
+}
+
+### 2. Duplicate user (run AFTER request 1)
+### Expected: 409 Conflict
+POST http://localhost/unibite/api/auth/register.php
+Content-Type: application/json
+
+{
+  "username": "testuser1",
+  "email": "test1@upatras.gr",
+  "password": "testpassword",
+  "full_name": "Δοκιμαστικός Χρήστης"
+}
+
+### 3. All validations fail at once
+### Expected: 400 Bad Request, with field-level errors
+POST http://localhost/unibite/api/auth/register.php
+Content-Type: application/json
+
+{
+  "username": "ab",
+  "email": "notanemail",
+  "password": "123",
+  "full_name": "X"
+}
+
+### 4. Missing fields
+### Expected: 400 Bad Request, validation errors for email and full_name
+POST http://localhost/unibite/api/auth/register.php
+Content-Type: application/json
+
+{
+  "username": "another_user",
+  "password": "okpassword"
+}
+
+### 5. Wrong HTTP method
+### Expected: 405 Method Not Allowed
+GET http://localhost/unibite/api/auth/register.php
+
+### 6. Username with special characters
+### Expected: 400 — only letters/numbers/underscore allowed
+POST http://localhost/unibite/api/auth/register.php
+Content-Type: application/json
+
+{
+  "username": "user@name",
+  "email": "valid@upatras.gr",
+  "password": "validpass",
+  "full_name": "Test User"
+}
+
+### 7. Greek full_name with spaces (should succeed)
+### Expected: 200 OK
+POST http://localhost/unibite/api/auth/register.php
+Content-Type: application/json
+
+{
+  "username": "testuser2",
+  "email": "test2@upatras.gr",
+  "password": "anotherpass",
+  "full_name": "Ελένη Παπαδοπούλου"
+}
